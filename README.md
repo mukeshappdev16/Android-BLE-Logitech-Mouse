@@ -1,36 +1,58 @@
-# Android BLE Logitech Mouse
+# Android BLE Logitech Mouse Scanner
 
-An Android application designed to interact with Logitech mice using Bluetooth Low Energy (BLE).
+An Android application designed to discover, connect to, and monitor Logitech Bluetooth Low Energy (BLE) mice, with a focus on Pebble series devices.
 
-## Overview
-This project aims to provide a utility for Android devices to connect to and interact with Logitech mice via BLE. Whether it's for monitoring battery levels, configuring buttons, or simply ensuring a stable connection, this app serves as a bridge between your Android device and your Logitech peripheral.
+## 📱 App Screenshots
 
-## Features (Planned)
-- **BLE Scanning:** Discover nearby Logitech mice supporting Bluetooth Low Energy.
-- **Connection Management:** Seamlessly connect and pair with your device.
-- **Device Information:** View real-time data such as battery percentage and connection strength.
-- **Customization:** Potential support for button remapping or sensitivity settings.
+<div align="center">
+  <img src="Screenshots/screenshot-1780997933529.png" width="200" alt="Scanner Screen 1" />
+  <img src="Screenshots/screenshot-1780997960768.png" width="200" alt="Scanner Screen 2" />
+  <img src="Screenshots/screenshot-1780997966550.png" width="200" alt="Scanner Screen 3" />
+  <img src="Screenshots/screenshot-1780997994461.png" width="200" alt="Scanner Screen 4" />
+</div>
 
-## Built With
-- **Kotlin** - Primary programming language.
-- **Jetpack Compose** - Modern toolkit for building native UI.
-- **Android Bluetooth Low Energy (BLE) API** - For wireless communication.
+## ✨ Features
 
-## Getting Started
+- **Advanced BLE Scanning:** Specifically filtered to discover Logitech peripherals using Manufacturer ID (`0x046D`) and HID Service UUIDs.
+- **Auto-Discovery:** Real-time scanning with RSSI (Signal Strength) monitoring.
+- **Pebble Support:** Specialized logic to identify and prioritize Logitech Pebble series mice.
+- **Battery Monitoring:** Connects to the standard Battery Service (`0x180F`) to read and display the current battery percentage.
+- **Manufacturer Data Parsing:** Extracts and displays raw manufacturer-specific data for technical analysis.
+- **Modern UI:** Built entirely with Jetpack Compose featuring Material 3 design, including dynamic status indicators for Bluetooth and Location services.
+
+## 🛠 Tech Stack
+
+- **Language:** [Kotlin](https://kotlinlang.org/)
+- **UI Framework:** [Jetpack Compose](https://developer.android.com/jetpack/compose) (Material 3)
+- **Dependency Injection:** [Hilt](https://dagger.dev/hilt/)
+- **Architecture:** MVVM (Model-View-ViewModel)
+- **Asynchronous Programming:** Kotlin Coroutines & Flow
+- **Bluetooth:** Android Bluetooth LE API
+
+## 🏗 Architecture
+
+The project follows clean architecture principles:
+- **Presentation:** Compose UI and Hilt-powered ViewModels.
+- **Domain:** Business logic, repository interfaces, and data models.
+- **Data:** Implementation of repositories handling BLE scanning and GATT communication.
+
+## 🚀 Getting Started
 
 ### Prerequisites
-- Android Studio Ladybug or newer.
-- An Android device running API 26 (Android 8.0) or higher.
-- A Logitech mouse with BLE support.
+- Android device running **Android 8.0 (API 26)** or higher.
+- Bluetooth and Location permissions (handled within the app).
+- A Logitech BLE-compatible mouse (e.g., Logitech Pebble M350/i345).
 
 ### Installation
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/AndroidBLELogitechMouse.git
+   git clone https://github.com/mukesh-ms/AndroidBLELogitechMouse.git
    ```
-2. Open the project in Android Studio.
-3. Sync the project with Gradle files.
-4. Run the application on your physical device.
+2. Open in **Android Studio Ladybug** or newer.
+3. Sync Gradle and run on a physical device (BLE scanning does not work on emulators).
 
-## License
-This project is for educational purposes.
+## 💡 Usage Tip
+To find your Logitech Pebble mouse, ensure it is in **pairing mode** (the LED on the bottom should be blinking rapidly) before starting the discovery in the app.
+
+---
+*Created for educational purposes and peripheral experimentation.*
